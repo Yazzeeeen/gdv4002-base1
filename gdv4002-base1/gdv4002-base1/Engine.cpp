@@ -193,6 +193,7 @@ void engineMainLoop() {
 		// Render current frame
 		defaultRenderScene();
 
+
 		// (optional) Update window title to show current fps / spf
 		///char timingString[256];
 		///sprintf_s(timingString, 256, "%s: Average fps: %.0f; Average spf: %f", windowTitleString.c_str(), gameClock->averageFPS(), gameClock->averageSPF() / 1000.0f);

@@ -2,7 +2,7 @@
 
 
 // Function prototypes
-void myUpdate(GLFWwindow*, double tDelta);
+void myUpdate(GLFWwindow* window, double tDelta);
 
 // Global Variables
 
@@ -25,8 +25,8 @@ int main(void) {
 	// Chapter 2 Adding Objects (Handbook)
 	
 	addObject(
-		"player",
-		glm::vec2(-1.5f, 0.0f),
+		"player1",
+		glm::vec2(-1.5f, 1.0f),
 		glm::radians(45.0f),
 		glm::vec2(0.5f, 0.5f),
 		"Resources\\Textures\\player1_ship.png");
@@ -37,12 +37,29 @@ int main(void) {
 		0.0f, glm::vec2(0.75f, 0.75f), 
 		"Resources\\Textures\\alien01.png");
 
+	addObject(
+		"enemy",
+		glm::vec2(1.0f, 0.0f),
+		0.0f, glm::vec2(0.75f, 0.75f),
+		"Resources\\Textures\\alien01.png");
+	
+	addObject(
+		"enemy",
+		glm::vec2(2.0f, 0.0f),
+		0.0f, glm::vec2(0.75f, 0.75f),
+		"Resources\\Textures\\alien01.png");
+
 
 	//
 	// Set callback functions
 	//
 	setUpdateFunction(myUpdate);
 
+	//list game object keys
+	listGameObjectKeys();
+
+	//list object counts
+	listObjectCounts();
 
 	// Enter main loop - this handles update and render calls
 	engineMainLoop();
@@ -56,9 +73,21 @@ int main(void) {
 
 void myUpdate(GLFWwindow*, double tDelta) {
 
-	GameObject2D* mainPlayer = getObject("player");
+	GameObjectCollection enemies = getObjectCollection("enemy");
+	GameObject2D* objectToProcess = enemies.objectArray[0];
 
-	if (mainPlayer != nullptr) {
+	float player1RotationSpeed = glm::radians(90.0f);
+	GameObject2D* player1 = getObject("player1");
+	player1 -> orientation += player1RotationSpeed * tDelta;
+
+	player1->orientation = player1->orientation + glm::radians(90.0) * tDelta;
+	
+	float enemyPhase[3] = { 0.0f, 0.0f, 0.0f };
+	float enemyPhaseVelocity[3] = { glm::radians(90.0f),
+	glm::radians(90.0f),
+	glm::radians(90.0f) };
+
+	if (player1 != nullptr) {
 
 		static float playerMass = 1.0f;
 		static glm::vec2 playerVelocity = glm::vec2(0.0f, 0.0f);
@@ -77,6 +106,6 @@ void myUpdate(GLFWwindow*, double tDelta) {
 		playerVelocity = playerVelocity + a * (float)tDelta;
 
 		// 4) Calculate position
-		mainPlayer->position = mainPlayer->position + playerVelocity * (float)tDelta;
+		player1->position = player1->position + playerVelocity * (float)tDelta;
 	}
 }
