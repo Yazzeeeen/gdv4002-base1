@@ -1,11 +1,12 @@
 #include "Engine.h"
-
+#include "Keys.h"
+#include <bitset>
 
 // Function prototypes
 void myUpdate(GLFWwindow* window, double tDelta);
-
+void myKeyboardHandler(GLFWwindow* window, int key, int scancode, int action, int mods);
 // Global Variables
-
+std::bitset <5> keys{ 0x0 };
 
 int main(void) {
 
@@ -54,6 +55,7 @@ int main(void) {
 	// Set callback functions
 	//
 	setUpdateFunction(myUpdate);
+	setKeyboardHandler(myKeyboardHandler);
 
 	//list game object keys
 	listGameObjectKeys();
@@ -71,21 +73,33 @@ int main(void) {
 	return 0;
 }
 
+float enemyPhase[3] = { 6.0f, 3.0f, 2.0f };
+float enemyPhaseVelocity[3] = { glm::radians(45.0f),
+								glm::radians(37.0f),
+								glm::radians(60.0f) };
+
 void myUpdate(GLFWwindow*, double tDelta) {
 
 	GameObjectCollection enemies = getObjectCollection("enemy");
 	GameObject2D* objectToProcess = enemies.objectArray[0];
 
-	float player1RotationSpeed = glm::radians(90.0f);
+	for (int i = 0; i < enemies.objectCount; i++) {
+		
+		enemies.objectArray[i]->position.y = sinf(enemyPhase[i]);
+
+		enemyPhase[i] += enemyPhaseVelocity[i] * tDelta;
+	}
+
+	static float playerSpeed = 1.0f;
 	GameObject2D* player1 = getObject("player1");
-	player1 -> orientation += player1RotationSpeed * tDelta;
+	if (keys.test(Key::W) == true) {
+		player1->position.y += playerSpeed * (float)tDelta;
+	}
+
+	float player1RotationSpeed = glm::radians(90.0f);
+	player1->orientation += player1RotationSpeed * tDelta;
 
 	player1->orientation = player1->orientation + glm::radians(90.0) * tDelta;
-	
-	float enemyPhase[3] = { 0.0f, 0.0f, 0.0f };
-	float enemyPhaseVelocity[3] = { glm::radians(90.0f),
-	glm::radians(90.0f),
-	glm::radians(90.0f) };
 
 	if (player1 != nullptr) {
 
@@ -97,8 +111,6 @@ void myUpdate(GLFWwindow*, double tDelta) {
 		// 1) Sum forces
 		glm::vec2 F = glm::vec2(0.0f, 0.0f);
 
-		F += glm::vec2(0.0f, -1.0f);
-
 		// 2) Calculate acceleration
 		glm::vec2 a = F / playerMass;
 
@@ -107,5 +119,36 @@ void myUpdate(GLFWwindow*, double tDelta) {
 
 		// 4) Calculate position
 		player1->position = player1->position + playerVelocity * (float)tDelta;
+	}
+}
+
+void myKeyboardHandler(GLFWwindow* window, int key, int scancode, int action, int mods)
+{
+	if (action == GLFW_PRESS) {
+
+		switch (key)
+		{
+		case GLFW_KEY_ESCAPE:
+
+			glfwSetWindowShouldClose(window, true);
+			break;
+		}
+		
+		switch (key)
+		{
+		case GLFW_KEY_W:
+			keys[Key::W] = true;
+			break;
+		}
+
+		switch (key)
+		{
+		case GLFW_KEY_W:
+			keys[Key::W] = false;
+			break;
+		}
+	}
+	else if (action == GLFW_RELEASE) {
+
 	}
 }

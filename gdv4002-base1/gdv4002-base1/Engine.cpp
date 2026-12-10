@@ -40,7 +40,7 @@ static bool __overrideUpdate;
 // (private) function prototypes for default event handlers
 void defaultRenderScene();
 void defaultUpdateScene(double tDelta);
-void defaultKeyboardHandler(GLFWwindow* window, int key, int scancode, int action, int mods);
+void myKeyboardHandler(GLFWwindow* window, int key, int scancode, int action, int mods);
 void defaultResizeWindow(GLFWwindow* window, int width, int height);
 
 
@@ -113,7 +113,7 @@ int engineInit(const char* windowTitle, int initWidth, int initHeight, float ini
 
 	// Set callback functions to handle different events
 	glfwSetFramebufferSizeCallback(window, defaultResizeWindow);
-	glfwSetKeyCallback(window, defaultKeyboardHandler);
+	glfwSetKeyCallback(window, myKeyboardHandler);
 
 	// Initialise glew
 	glewInit();
