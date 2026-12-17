@@ -95,6 +95,15 @@ void myUpdate(GLFWwindow*, double tDelta) {
 	if (keys.test(Key::W) == true) {
 		player1->position.y += playerSpeed * (float)tDelta;
 	}
+	if (keys.test(Key::S) == true) {
+		player1->position.y -= playerSpeed * (float)tDelta;
+	}
+	if (keys.test(Key::A) == true) {
+		player1->position.x -= playerSpeed * (float)tDelta;
+	}
+	if (keys.test(Key::D) == true) {
+		player1->position.x += playerSpeed * (float)tDelta;
+	}
 
 	float player1RotationSpeed = glm::radians(90.0f);
 	player1->orientation += player1RotationSpeed * tDelta;
@@ -132,23 +141,46 @@ void myKeyboardHandler(GLFWwindow* window, int key, int scancode, int action, in
 
 			glfwSetWindowShouldClose(window, true);
 			break;
-		}
 		
-		switch (key)
-		{
 		case GLFW_KEY_W:
 			keys[Key::W] = true;
 			break;
+		
+		case GLFW_KEY_S:
+			keys[Key::S] = true;
+			break;
+		
+		case GLFW_KEY_A:
+			keys[Key::A] = true;
+			break;
+
+		case GLFW_KEY_D:
+			keys[Key::D] = true;
+			break;
 		}
 
+		
+		
+	}
+	else if (action == GLFW_RELEASE) {
 		switch (key)
 		{
 		case GLFW_KEY_W:
 			keys[Key::W] = false;
 			break;
-		}
-	}
-	else if (action == GLFW_RELEASE) {
 
+		case GLFW_KEY_S:
+			keys[Key::S] = false;
+			break;
+
+		case GLFW_KEY_A:
+			keys[Key::A] = false;
+			break;
+
+		case GLFW_KEY_D:
+			keys[Key::D] = false;
+			break;
+
+		}
 	}
 }
